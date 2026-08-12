@@ -1,0 +1,45 @@
+---
+title: "R Notebook"
+output: html_notebook
+---
+#LOAD package
+```{r}
+library(readxl)
+library(skimr)
+library(summarytools)
+```
+
+#find the path of the dataset
+```{r}
+file.choose()
+```
+
+#read
+```{r}
+tut1 <- read_excel("C:\\Users\\18021\\Desktop\\Tutorial_1_Data_2026.xlsx")
+```
+
+#caltulate MAP
+```{r}
+MAP <-tut1$DBP + (1/3) * (tut1$SBP - tut1$DBP)
+```
+
+#
+```{r}
+skim(MAP)
+```
+
+```{r}
+hist(MAP)
+```
+
+```{r}
+hist(
+  MAP,
+  breaks = 10,
+  xlab = "Mean Arterial Pressure (mmHg)",
+  main = "Distribution of MAP"
+)
+```
+```
+
